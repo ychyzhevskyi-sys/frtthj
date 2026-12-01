@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер перерв ⏱️</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #1e293b;
+        }
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 8px;
+        }
+        button:hover {
+            background-color: #2563eb;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            display: none;
+            line-height: 1.4;
+        }
+        .work {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .rest {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .error {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>⏱️ Контроль роботи</h1>
+    
+    <div class="input-group">
+        <label for="minutes">Скільки хвилин ви вже працюєте?</label>
+        <input type="number" id="minutes" placeholder="Наприклад: 45" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="limit">Ліміт часу до перерви (хв):</label>
+        <input type="number" id="limit" value="60" min="1">
+    </div>
+
+    <button onclick="checkBreak()">Перевірити час</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    function checkBreak() {
+        const minutesInput = document.getElementById('minutes').value;
+        const limitInput = document.getElementById('limit').value;
+        const resultDiv = document.getElementById('result');
+
+        // Перевірка на порожнє поле
+        if (minutesInput === '') {
+            showResult("⚠️ Введіть, скільки хвилин ви вже працюєте!", "error");
+            return;
+        }
+
+        const minutes = parseInt(minutesInput, 10);
+        const limit = limitInput === '' ? 60 : parseInt(limitInput, 10);
+
+        // Захист від від'ємних чисел
+        if (minutes < 0 || limit <= 0) {
+            showResult("❌ Помилка: час має бути додатним числом!", "error");
+            return;
+        }
+
+        // Основна логіка перевірки
+        if (minutes >= limit) {
+            showResult("🛑 Час відпочити! Зробіть перерву та розімніться ☕", "rest");
+        } else {
+            const remaining = limit - minutes;
+            showResult(`💪 Можна продовжувати! До перерви залишилося ${remaining} хв. ⏳`, "work");
+        }
+    }
+
+    function showResult(text, type) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.textContent = text;
+        resultDiv.className = 'result ' + type;
+        resultDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
